@@ -9,6 +9,7 @@ The code that played: [tag `evening-2026-12-22`](https://github.com/voitta-ai/dr
 
 | File | What it is |
 |---|---|
+| `report.md` | technical notes: evidence on search, models, spend, rounds, training, what went wrong |
 | `log.md` | the log in readable form |
 | `answers.md` | every final answer: confidence, reason, right or wrong |
 | `results.md` | the final table |
@@ -17,6 +18,9 @@ The code that played: [tag `evening-2026-12-22`](https://github.com/voitta-ai/dr
 | `slides/` | the slides that came as pictures |
 | `world-after.md` | what she added to her own story during the evening |
 | `ORIGINALS.sha256` | fingerprints of the untouched originals, including two videos that are not published |
+
+Tags: `evening-2026-12-22` is the log as first published; `evening-2026-12-22-report` adds `report.md`. The log files are
+the same in both.
 
 ### What was changed
 

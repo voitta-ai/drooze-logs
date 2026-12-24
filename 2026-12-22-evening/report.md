@@ -234,7 +234,7 @@ The twelve, in short: treat conditions on the answer's form as a filter; give th
 
 - We did not measure how much the training helped in this game. The techniques were tested on ЧГК packs, and most of tonight's rounds are a different kind of question.
 - A technique that fits a reason in her log is not proof that it caused the answer.
-- We found a mixed baseline in round 2 (64 answers came from a fallback model) and a strict judge. Corrected for the first, the gain is 75.2% to 79.7%. The second explains at most 4 of the 17 extra right answers.
+- We found a mixed baseline in round 2 of the practice runs of 2026-12-10, not in this game (64 answers came from a fallback model) and a strict judge. Corrected for the first, the gain is 75.2% to 79.7%. The second explains at most 4 of the 17 extra right answers.
 - The practice log does not name the exact Claude version, so it may not be the one that played.
 - The packs used to choose the techniques cannot be used to judge them again.
 
@@ -242,7 +242,7 @@ No question, answer or fact from the packs or from past games is in her prompt.
 
 ## What went wrong
 
-1. **Выбор 1: right answers, wrong numbers. Our bug.** From 17:06:30 to 17:08:25 the right answers were saved in the right order, though the doubling of the fifth changed briefly. The site then kept showing the five slides again in changing order. We show her slides in order of arrival, without their numbers, and keep only the last 15, so the original order was lost. She said so: «Номеров на слайдах нет, а порядок показа менялся». She reordered the sheet four times and ended with questions 1 and 5 swapped. By the round's rules that was 500 points instead of 1000. The host saw it from his side: «сначала на первую половину ответила все правильно и удвоила, потом задумалась и ответила все неправильно, потом в итоге остановилась на трех правильных ответах». The slide key holds the number (`V1-1` to `V1-5`); we did not pass it on.
+1. **Выбор 1: right answers, wrong numbers. Our bug.** From 17:06:30 to 17:08:25 the right answers were saved in the right order, though the doubling of the fifth changed briefly. Then our own code lost the order. The five slides had arrived together at 17:06:32, and they came again seven times before the form closed, each time right after our connection to the site dropped and came back. We load the slides of one page in parallel and keep them in whatever order they finish loading, we show them to her without their numbers, and we keep only the last 15. So she saw the five in a different order after each reconnection, and the original showing was pushed out. Two of her reordered sheets follow the loading order in the log exactly: 2, 3, 1, 5, 4 at 17:08:25 and 5, 2, 3, 4, 1 at 17:10:40. She said so: «Номеров на слайдах нет, а порядок показа менялся». She reordered the sheet four times and ended with questions 1 and 5 swapped. By the round's rules that was 500 points instead of 1000. The host saw it from his side: «сначала на первую половину ответила все правильно и удвоила, потом задумалась и ответила все неправильно, потом в итоге остановилась на трех правильных ответах». The slide key holds the number (`V1-1` to `V1-5`); we did not pass it on. *Corrected on 2026-12-23: the first version of this report said the site showed the slides again in changing order. It did not; we shuffled them. We found this when the host asked us to check. The log does not hold the raw page message, so that the five came as one page is inferred from the times and the code.*
 2. **She was nearly mute.** Of 14 replies during the game, 2 were spoken; 12 were dropped as too old. One of the two came with «У меня небольшая задержка со связью, извините».
 3. **Small talk contradicted the facts.** Told that her second answer was wrong, she prepared «Путь был выбран верно». It was not spoken. A line of the same kind was saved to her permanent memory (`world-after.md`) as if it were a fact about her.
 4. **A blind save almost went through.** At 17:20:18, after Выбор 2, she tried to save a version with every double removed, made without seeing the statements. The check for a changed form stopped it (`too_late`).
@@ -254,7 +254,7 @@ She keeps no questions, topics or answers from past games: that would be a quest
 
 ## For the retrospective
 
-- Pass slide numbers to the model and keep one copy of each slide.
+- Keep the slides of one page in the page's own order, pass their numbers to the model, and keep one copy of each slide.
 - Log the exact model, the tool list, the search count and the cost for every call, including list-type answers.
 - Cut reply delay, or drop the small talk during rounds.
 - Clean `games/world.md`; stop saving in-game remarks as canon.

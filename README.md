@@ -19,8 +19,8 @@ The code that played: [tag `evening-2026-12-22`](https://github.com/voitta-ai/dr
 | `world-after.md` | what she added to her own story during the evening |
 | `ORIGINALS.sha256` | fingerprints of the untouched originals, including two videos that are not published |
 
-Tags: `evening-2026-12-22` is the log as first published; `evening-2026-12-22-report` adds `report.md`. The log files are
-the same in both.
+Tags: `evening-2026-12-22` is the log as first published; `evening-2026-12-22-report` adds `report.md`;
+`evening-2026-12-22-report-2` corrects it (who shuffled the slides in Выбор 1). The log files are the same in all three.
 
 ### What was changed
 
